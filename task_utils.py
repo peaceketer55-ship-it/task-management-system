@@ -11,7 +11,8 @@ from .validation import (
 # Define tasks list
 tasks = []
 
-# Implement add_task function
+
+# Add a task
 def add_task(title, description, due_date):
     validate_task_title(title)
     validate_task_description(description)
@@ -28,7 +29,7 @@ def add_task(title, description, due_date):
     print("Task added successfully!")
 
 
-# Implement mark_task_as_complete function
+# Mark a task as complete
 def mark_task_as_complete(index, tasks=tasks):
     if 0 <= index < len(tasks):
         tasks[index]["completed"] = True
@@ -37,22 +38,17 @@ def mark_task_as_complete(index, tasks=tasks):
         print("Invalid task index.")
 
 
-# Implement view_pending_tasks function
+# View pending tasks
 def view_pending_tasks(tasks=tasks):
-    pending_tasks = [
-        task for task in tasks
-        if not task["completed"]
-    ]
-
-    if not pending_tasks:
-        print("No pending tasks.")
-    else:
-        for index, task in enumerate(tasks):
-            if not task["completed"]:
-                print(f"{index}. {task['title']} - {task['description']} - Due: {task['due_date']}")
+    for index, task in enumerate(tasks):
+        if not task["completed"]:
+            print(
+                f"{index}. {task['title']} - "
+                f"{task['description']} - Due: {task['due_date']}"
+            )
 
 
-# Implement calculate_progress function
+# Calculate progress
 def calculate_progress(tasks=tasks):
     if not tasks:
         progress = 0

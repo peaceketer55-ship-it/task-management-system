@@ -8,10 +8,11 @@ from task_manager.task_utils import (
     tasks
 )
 
+
 # Define the main function
 def main():
     while True:
-        print("\nTask Management System")
+        print("Task Management System")
         print("1. Add Task")
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
@@ -31,17 +32,14 @@ def main():
                 print(error)
 
         elif choice == "2":
-            if not tasks:
-                print("No tasks available.")
-            else:
-                for index, task in enumerate(tasks):
-                    print(f"{index}. {task['title']}")
+            for index, task in enumerate(tasks, start=1):
+                print(f"{index}. {task['title']}")
 
-                try:
-                    index = int(input("Enter task number to complete: "))
-                    mark_task_as_complete(index)
-                except ValueError:
-                    print("Please enter a valid task number.")
+            try:
+                index = int(input("Enter task number to complete: "))
+                mark_task_as_complete(index - 1)
+            except ValueError:
+                print("Please enter a valid task number.")
 
         elif choice == "3":
             view_pending_tasks()
